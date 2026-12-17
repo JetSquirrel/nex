@@ -20,7 +20,7 @@ test("a list where the settings should be starts Nex with its defaults", async (
 });
 
 test("a setting of the wrong type keeps its default; the others are read", async () => {
-  const app = await start(JSON.stringify({ ...saved, fadeInactive: 3, fallbackFonts: null, status: { done: "x" }, showFps: "yes", fontSize: 17 }));
+  const app = await start(JSON.stringify({ ...saved, fadeInactive: 3, fallbackFonts: null, customShells: {}, shortcuts: null, status: { done: "x" }, showFps: "yes", fontSize: 17 }));
   // Onboarded, with the sidebar hidden, as saved.
   await app.waitFor("id:tab-0", { timeout: 20000 });
   expect(app.shows("id:session-sidebar")).toBe(false);
@@ -35,6 +35,8 @@ test("a setting of the wrong type keeps its default; the others are read", async
   const now = JSON.parse(app.storage()[KEY]!);
   expect(now.fadeInactive).toBe("surfaceAndContent");
   expect(now.fallbackFonts).toEqual([]);
+  expect(now.customShells).toEqual([]);
+  expect(now.shortcuts).toEqual({});
   expect(now.status.done.sound).toBe("success");
   expect(now.fontSize).toBe(17);
   app.dispose();
